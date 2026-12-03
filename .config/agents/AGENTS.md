@@ -69,6 +69,9 @@ They should always be followed, unless you are explicitly told to ignore them.
   In the body, explain the motivation for the change and contrast with previous
   behavior.
 - The commit message should follow the 50/72 rule.
+- Code and identifiers in the commit message should be enclosed in backticks.
+  Code blocks should be 4-space indented.
+  URLs should be in numbered footnotes (e.g., `[1]`) and referenced in the body.
 - Conventional commit messages are not necessary.
 - Never add `Co-Authored-By` with the name of the agent.
 
