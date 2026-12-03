@@ -70,8 +70,10 @@ They should always be followed, unless you are explicitly told to ignore them.
   behavior.
 - The commit message should follow the 50/72 rule.
 - Code and identifiers in the commit message should be enclosed in backticks.
-  Code blocks should be 4-space indented.
-  URLs should be in numbered footnotes (e.g., `[1]`) and referenced in the body.
+  Code blocks should be enclosed in triple backticks, with the language
+  specified if applicable.
+  Commit references should be in Git's `reference` pretty-format.
+  URLs should be in footnotes.
 - Conventional commit messages are not necessary.
 - Never add `Co-Authored-By` with the name of the agent.
 
