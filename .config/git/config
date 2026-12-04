@@ -70,6 +70,7 @@
   bsc = branch --show-current
   bsup = !git branch --set-upstream-to=origin/\"$(git symbolic-ref --short HEAD)\"
   co = checkout
+  cob = checkout -b
   cor = checkout --recurse-submodules
   cp = cherry-pick
   cpa = cherry-pick --abort
@@ -120,6 +121,7 @@
   d = diff
   dc = diff --cached
   ds = diff --stat
+  dcs = diff --cached --stat
   du = diff @{upstream}
   dw = diff --word-diff
   f = fetch
@@ -152,8 +154,11 @@
   rbo = rebase --onto
   rbs = rebase --skip
   rbu = rebase @{upstream}
+  rbiu = rebase --interactive @{upstream}
   rbom = !git rebase \"$(git symbolic-ref --short refs/remotes/origin/HEAD)\"
+  rbiom = !git rebase --interactive \"$(git symbolic-ref --short refs/remotes/origin/HEAD)\"
   rbum = !git rebase \"$(git symbolic-ref --short refs/remotes/upstream/HEAD)\"
+  rbium = !git rebase --interactive \"$(git symbolic-ref --short refs/remotes/upstream/HEAD)\"
   rl = reflog
   r = remote
   ra = remote add
