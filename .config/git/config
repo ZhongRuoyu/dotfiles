@@ -49,6 +49,7 @@
       fi; \
     }; alias"
   a = add
+  aa = add --all
   ap = apply
   ar = archive
   bs = bisect
