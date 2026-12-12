@@ -1,2 +1,5 @@
 [environment]
 python-version = "3.11"
+
+[project-manager]
+script = "uv"
