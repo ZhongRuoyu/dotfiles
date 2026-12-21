@@ -1,4 +1,4 @@
-# shellcheck disable=SC2148
+# shellcheck shell=sh
 
 # Local logout profile
 if [ -r "$HOME/.shell/logout.local" ]; then

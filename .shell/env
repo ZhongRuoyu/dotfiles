@@ -5,5 +5,6 @@ export BASH_ENV="$HOME/.bash/env"
 
 # Local env profile
 if [ -r "$HOME/.shell/env.local" ]; then
+  # shellcheck source=/dev/null
   . "$HOME/.shell/env.local"
 fi
