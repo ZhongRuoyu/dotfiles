@@ -31,20 +31,6 @@ if [ -t 1 ]; then
   export GPG_TTY
 fi
 
-# Keychain
-load_keychain() {
-  KEYCHAIN_PREFIX="${KEYCHAIN_PREFIX:-$HOME/.local/opt/keychain}"
-  if [ ! -e "$KEYCHAIN_PREFIX" ]; then
-    unset KEYCHAIN_PREFIX
-    return
-  fi
-  export KEYCHAIN_PREFIX
-  export PATH="$KEYCHAIN_PREFIX${PATH:+:$PATH}"
-  eval "$(keychain --eval --noask --quiet)"
-}
-load_keychain
-unset -f load_keychain
-
 # nodenv
 NODENV_ROOT="${NODENV_ROOT:-$HOME/.nodenv}"
 if [ -e "$NODENV_ROOT" ]; then
