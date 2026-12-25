@@ -14,16 +14,32 @@ alias l="ls -ahl"
 alias la="ls -Ahl"
 alias ll="ls -hl"
 
-# Make tar ignore .DS_Store and ._ files
-tar() {
-  if [ "$#" -ge 1 ] && [ "$(printf '%s' "$1" | cut -c 1)" != "-" ]; then
-    _tar_options="$1"
-    shift 1
-    set -- "-$_tar_options" "$@"
-  fi
-  COPYFILE_DISABLE=1 command tar --exclude=".DS_Store" "$@"
-  unset _tar_options
-}
+if [ "$(uname -s)" = Darwin ]; then
+  # Skip macOS metadata for supported archive operations.
+  tar() (
+    flags=${1-}
+    case $flags in
+      --create|--append|--update|--extract) ;;
+      --*) flags= ;;
+      # Ignore attached option arguments when detecting the mode.
+      -*) flags=${flags%%[bCfIsTWX]*} ;;
+      # Only normalize traditional bundles when adding a dash is safe.
+      *[bCfIsTWX]?*) flags= ;;
+      *[crux]*)
+        shift
+        set -- "-$flags" "$@"
+        ;;
+    esac
+
+    case $flags in
+      --*|*[crux]*)
+        set -- --no-acls --no-fflags --no-mac-metadata --no-xattrs \
+          --exclude=.DS_Store "$@"
+        ;;
+    esac
+    /usr/bin/tar "$@"
+  )
+fi
 
 # GPG
 if [ -t 1 ]; then
