@@ -36,6 +36,13 @@ They should always be followed, unless you are explicitly told to ignore them.
   standard indentation method (e.g., Go).
 - Files should always end with a single newline character.
 
+### Comment style
+
+- Doc comments should be used for public-facing functions, classes, and modules.
+  They should explain the purpose of the entity and its behavior.
+- Doc comments should be in third-person singular present indicative form.
+  This does not apply to ordinary comments, which can be in imperative form.
+
 ### Text style
 
 - When writing text, use U.S. English, though existing style should be followed
