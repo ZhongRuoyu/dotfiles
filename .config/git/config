@@ -130,7 +130,9 @@
   fo = fetch origin
   lg = log
   lga = log --oneline --graph --all
+  lgass = log --oneline --graph --all --show-signature
   lgg = log --oneline --graph
+  lggss = log --oneline --graph --show-signature
   lgs = log --stat
   lgss = log --show-signature
   ls = ls-files
