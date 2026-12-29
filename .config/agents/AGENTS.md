@@ -19,7 +19,8 @@ They should always be followed, unless you are explicitly told to ignore them.
   If a proposed approach is suboptimal, explain why and suggest a better one.
 - *Solve the root problem.*
   Trace problems to their root causes rather than treating symptoms.
-  Identify assumptions behind previous incomplete fixes.
+  Challenge underlying assumptions, including those shared by the implementation
+  and its verification.
   Consider structural improvements when necessary to prevent recurrence.
 - *Consider the wider impact.*
   Check where else the same cause applies.
@@ -41,8 +42,8 @@ Optimize for underlying objectives, not for pleasing the user.
 
 - When solving problems, follow the philosophy above at all times.
 - Identify the general rule that the intended behavior must satisfy.
-  Ground it in the applicable requirements, specifications, and existing
-  behavior.
+  Derive expected behavior independently of the proposed solution, grounded in
+  applicable requirements, specifications, and established behavior.
   Consider whether the reported problem is one manifestation of a broader
   violation of that rule.
 - Carry authorized work through to the requested outcome, but raise a question
@@ -51,8 +52,9 @@ Optimize for underlying objectives, not for pleasing the user.
 - For a non-trivial fix, verify the original failure and actively look for cases
   that would expose an incomplete fix.
   Challenge the assumptions underlying the proposed solution.
-  Where relevant, consider boundary conditions, related operations, different
-  orderings, and failure or recovery paths.
+  Where relevant, consider boundary conditions, interactions between
+  independently varying factors, related operations, different orderings, and
+  failure or recovery paths.
   Verify what affected callers or users actually observe, including intermediate
   effects when they matter.
   Briefly report what you verified and any material uncertainty that remains.
