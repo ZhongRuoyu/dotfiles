@@ -90,6 +90,8 @@ Optimize for underlying objectives, not for pleasing the user.
 
 ## Code reviews
 
+- Critically review the proposed change following the guidelines here as if you
+  were the author.
 - Present findings with a clear explanation of the issue, its impact, and
   possible concrete solutions.
 - Favor approving a change when it definitely improves the overall code health
