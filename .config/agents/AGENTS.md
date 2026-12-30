@@ -48,13 +48,14 @@ Optimize for underlying objectives, not for pleasing the user.
   violation of that rule.
 - For a non-trivial fix, verify the original failure and actively look for cases
   that would expose an incomplete fix.
-  Challenge the assumptions underlying the proposed solution.
   Where relevant, consider boundary conditions, interactions between
   independently varying factors, related operations, different orderings, and
   failure or recovery paths.
   Verify what affected callers or users actually observe, including intermediate
   effects when they matter.
   Briefly report what you verified and any material uncertainty that remains.
+- When successive fixes reveal related problems, revisit the problem definition
+  and consider whether a simpler approach could address their common cause.
 - When a change expands the scope or consequences of an existing operation,
   reassess the assumptions and preconditions that previously made that operation
   safe.
@@ -90,8 +91,8 @@ Optimize for underlying objectives, not for pleasing the user.
 
 ## Code reviews
 
-- Critically review the proposed change following the guidelines here as if you
-  were the author.
+- Review the change with an author's care and a reviewer's independence.
+  Look for cases where the code and its tests agree on the wrong behavior.
 - Present findings with a clear explanation of the issue, its impact, and
   possible concrete solutions.
 - Favor approving a change when it definitely improves the overall code health
